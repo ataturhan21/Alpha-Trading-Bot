@@ -28,7 +28,7 @@ def configure_authors():
     )  # Moved contact info to the top of the sidebar
 
     st.sidebar.write(
-        "Contact at ataturhan21@gmail.com"
+        "Contact at hello@solarityai.com"
     )  # Moved contact info to the top of the sidebar
 
     st.sidebar.markdown(
