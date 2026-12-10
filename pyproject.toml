@@ -2,7 +2,7 @@
 name = "alpha-trading-bot"
 version = "0.1.1"
 description = "It is a trading bot that has many modules to fetch data, visualize graphs, create strategies, back test the strategies, and optimize them."
-authors = ["olympian-21 <ataturhan21@gmail.com>"]
+authors = ["olympian-21 <78141172+ataturhan21@users.noreply.github.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]

@@ -67,6 +67,12 @@ poetry run streamlit run "app/🤖Welcome.py"
 
 This works with Poetry 1.x and 2.x (`poetry shell` was removed in Poetry 2.0). On Windows, you can also use `start.bat`, which runs the same command.
 
+The feedback page posts to the inbox named in the `FEEDBACK_EMAIL` environment variable (or a `FEEDBACK_EMAIL` entry in Streamlit secrets). When neither is set, the page shows a notice instead of the form.
+
+```
+FEEDBACK_EMAIL=you@example.com poetry run streamlit run "app/🤖Welcome.py"
+```
+
 
 ## Application workflow
 
