@@ -334,17 +334,9 @@ def plot_init(
         f"%{stop_loss}",
         leverage,
     ]
-    initial_conf_df = pd.DataFrame(columns=["Configurations", "Values"])
-    for i in range(len(configurations)):
-        initial_conf_df = initial_conf_df.append(
-            pd.Series(
-                {
-                    "Configurations": configurations[i],
-                    "Values": values[i],
-                }
-            ),
-            ignore_index=True,
-        )
+    initial_conf_df = pd.DataFrame(
+        {"Configurations": configurations, "Values": values}
+    )
     # st.dataframe(initial_conf_df, width=500)
     return initial_conf_df
 

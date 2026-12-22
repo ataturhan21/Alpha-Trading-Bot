@@ -434,8 +434,8 @@ def basic_ml_trading(
         return None
     split = int(len(data) * 0.8)
     train, test = (
-        data.iloc[:split],
-        data.iloc[split:],
+        data.iloc[:split].copy(),
+        data.iloc[split:].copy(),
     )
     train.fillna(0, inplace=True)
     test.fillna(0, inplace=True)
@@ -452,7 +452,7 @@ def basic_ml_trading(
     model.fit(X_train, y_train)
     pred = model.predict(X_test)
     # st.dataframe(pred)
-    full_data = train.append(test)
+    full_data = pd.concat([train, test])
     signals = pd.DataFrame(
         index=full_data.index, data={"Signals": np.zeros((len(full_data),))}
     )
@@ -468,8 +468,8 @@ def advanced_ml_trading(
         return None
     split = int(len(data) * 0.8)
     train, test = (
-        data.iloc[:split],
-        data.iloc[split:],
+        data.iloc[:split].copy(),
+        data.iloc[split:].copy(),
     )
     train.fillna(0, inplace=True)
     test.fillna(0, inplace=True)
@@ -486,7 +486,7 @@ def advanced_ml_trading(
     model.fit(X_train, y_train)
     pred = model.predict(X_test)
     # st.dataframe(pred)
-    full_data = train.append(test)
+    full_data = pd.concat([train, test])
     signals = pd.DataFrame(
         index=full_data.index, data={"Signals": np.zeros((len(full_data),))}
     )
@@ -499,8 +499,8 @@ def dl_trading(dl_model_layer: str, data: pd.DataFrame):
         return None
     split = int(len(data) * 0.8)
     train, test = (
-        data.iloc[:split],
-        data.iloc[split:],
+        data.iloc[:split].copy(),
+        data.iloc[split:].copy(),
     )
     train.fillna(0, inplace=True)
     test.fillna(0, inplace=True)
@@ -516,7 +516,7 @@ def dl_trading(dl_model_layer: str, data: pd.DataFrame):
     model.fit(X_train, y_train)
     pred = model.predict(X_test)
     # st.dataframe(pred)
-    full_data = train.append(test)
+    full_data = pd.concat([train, test])
     signals = pd.DataFrame(
         index=full_data.index, data={"Signals": np.zeros((len(full_data),))}
     )
