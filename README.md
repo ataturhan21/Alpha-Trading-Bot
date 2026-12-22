@@ -13,12 +13,15 @@
 
 # Alpha TradingBot
 
+**Live demo:** <https://ataturhan21.github.io/Alpha-Trading-Bot/> (a recorded run with its output)
+
 A Streamlit application for exploring market data, building trading strategies, running backtests, and optimizing strategy parameters.
 
-[WebApp Link](https://alpha-tradingbot.streamlit.app/)
+[What is proven, and what is not](docs/what-is-proven.md)
 
 ## Table of Contents
 
+- [Start with 1 command](#start-with-1-command)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -26,13 +29,23 @@ A Streamlit application for exploring market data, building trading strategies, 
 - [Contributing](#contributing)
 - [Copyright](#copyright)
 
+## Start with 1 command
+
+```
+./start.sh
+```
+
+It installs the locked packages into `.venv` and opens the app at http://localhost:8501. It needs only [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches Python and Poetry itself. `./start.sh --check` starts the app, waits until it answers, runs [`demo.py`](demo.py) and stops. On Windows, use `start.bat` after the steps below.
+
+The steps below do the same by hand.
+
 ## Prerequisites
 
 Before setting up the project, ensure that you have the following prerequisites installed on your machine:
 
-- Python (version 3.10.10):
+- Python (version 3.11, 3.12 or 3.13):
   (https://www.python.org/downloads/)
-- Poetry (version 1.4.0):
+- Poetry (version 2):
   (https://python-poetry.org/docs/#installation)
 
 ## Installation
@@ -65,7 +78,7 @@ Run the app from the repository root inside the Poetry environment:
 poetry run streamlit run "app/🤖Welcome.py"
 ```
 
-This works with Poetry 1.x and 2.x (`poetry shell` was removed in Poetry 2.0). On Windows, you can also use `start.bat`, which runs the same command.
+On Windows, you can also use `start.bat`, which runs the same command.
 
 The feedback page posts to the inbox named in the `FEEDBACK_EMAIL` environment variable (or a `FEEDBACK_EMAIL` entry in Streamlit secrets). When neither is set, the page shows a notice instead of the form.
 
@@ -88,7 +101,7 @@ Run commands from the repository root so that local data, styles, and images res
 
 The Streamlit pages are in [`app/pages/`](app/pages/); the ticker workbook is in [`data/Tickers/`](data/Tickers/). Market-data retrieval requires network access. Start with a small dataset and inspect a strategy's trades before increasing the optimization search.
 
-The repository preserves its original Python and dependency constraints. Historical backtests and parameter optimization do not establish out-of-sample performance; evaluate a separate period when comparing strategies.
+Historical backtests and parameter optimization do not establish out-of-sample performance; evaluate a separate period when comparing strategies.
 
 ## Contributing
 
@@ -121,7 +134,8 @@ If you would like to contribute to this project, follow the guidelines below:
 
 Run `poetry run python -m unittest discover -s test -t .` from the repository
 root. The tests cover strategy expressions, price-file uploads and Excel
-downloads, and the optimizer's selection weights; they need no network access.
+downloads, the optimizer's selection weights, the 7 machine-learning strategies
+and the backtest settings table; they need no network access.
 Strategy expressions accept `S1`, `S2`, `and`, `or`, `not`, and parentheses.
 Indexes must align; mixing preserves the input strategies and never executes
 Python expressions. If buy and sell conditions both match, sell takes precedence.

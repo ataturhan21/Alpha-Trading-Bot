@@ -1,9 +1,9 @@
 name: Offline regression checks
 on:
   push:
-    paths: ["app/**", "test/**", "pyproject.toml", "poetry.lock", ".github/workflows/regression.yml"]
+    paths: ["app/**", "test/**", "demo.py", "start.sh", "pyproject.toml", "poetry.lock", ".github/workflows/regression.yml"]
   pull_request:
-    paths: ["app/**", "test/**", "pyproject.toml", "poetry.lock", ".github/workflows/regression.yml"]
+    paths: ["app/**", "test/**", "demo.py", "start.sh", "pyproject.toml", "poetry.lock", ".github/workflows/regression.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,3 +22,16 @@ jobs:
       - name: Byte-compile every module
         run: python -m compileall -q app test
       - run: python -m unittest discover -s test -t . -v
+
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: pipx install uv
+      - name: 1-command start
+        run: ./start.sh --check
+      - name: Tests that need the full install
+        run: .venv/bin/python -m unittest test.test_full_install -v
